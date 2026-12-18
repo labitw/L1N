@@ -10,7 +10,7 @@
 ## Origen y autoría
 - **Responsable de la capa de información:** Hernán P. Angelini
 - **Contacto:** angelini.hernan@inta.gob.ar
-- **Participantes:** HP Angelini, HR Sainz Rozas, F Gutheim, A Cerrudo, Agustín,  G Domínguez 
+- **Participantes:** HP Angelini, HR Sainz Rozas, F Gutheim, A Cerrudo, A Bibbó, G Domínguez 
 - **Institución:** UIB (EEA INTA Balcarce - FCA UNMdP), Lab de Geomática y Teledetección de la EEA INTA Balcarce
 
 ## Características espaciales
