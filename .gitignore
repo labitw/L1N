@@ -1,0 +1,24 @@
+# Archivos temporales y del sistema
+.DS_Store
+Thumbs.db
+comoUpdate.md
+*~
+*.swp
+*.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# QGIS / GeoPackage temporales
+*.gpkg-shm
+*.gpkg-wal
+*.qgz~
+*.qgs~
+
+# Herramientas internas de generación y notas locales (no se publican)
+scripts/
+NOTAS_EDITOR.md
+

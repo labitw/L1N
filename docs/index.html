@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lote de referencia L1N — Cartografía y datos</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow" id="proyecto-institucion">Espacio docente y de investigación</p>
+        <h1 id="proyecto-titulo">Lote de referencia L1N</h1>
+        <p class="subtitle" id="proyecto-subtitulo">
+          Profundidad efectiva del suelo y cartografía base para agricultura de precisión
+        </p>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-primary" id="badge-crs">CRS: EPSG:5348</span>
+        <span class="badge" id="badge-superficie">24,2 ha</span>
+        <span class="badge" id="badge-version">v1.0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Visor + panel lateral -->
+    <section class="viewer-section" aria-label="Visor cartográfico">
+      <div class="map-wrapper">
+        <div id="map" role="region" aria-label="Mapa interactivo del lote L1N"></div>
+        <div class="crs-note">
+          <strong>Sistema de referencia oficial:</strong> <code>EPSG:5348</code> (POSGAR 2007 / Argentina 6).
+          Todos los archivos descargables se mantienen en ese CRS; el visor usa una copia proyectada solo para superponer sobre el mapa base satelital.
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="card">
+          <h2>Capas y simbología</h2>
+          <div class="control-group">
+            <label class="toggle-row">
+              <input type="checkbox" id="toggle-grilla" checked />
+              <span>Profundidad efectiva (grilla 30 m)</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="toggle-perimetro" checked />
+              <span>Perímetro del lote L1N</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="toggle-etiquetas" />
+              <span>Mostrar valores (cm)</span>
+            </label>
+          </div>
+
+          <div class="control-group">
+            <label for="opacity-slider" class="slider-label">
+              Opacidad de la grilla: <strong id="opacity-value">70%</strong>
+            </label>
+            <input type="range" id="opacity-slider" min="0" max="100" value="70" />
+          </div>
+
+          <div class="legend">
+            <div class="legend-header">
+              <span>Profundidad efectiva (cm)</span>
+              <button type="button" class="link-btn" id="btn-reset-filter" hidden>Ver todas</button>
+            </div>
+            <ul class="legend-list" id="legend-list"></ul>
+            <div class="legend-perimeter">
+              <span class="swatch-line"></span>
+              <span>Perímetro L1N (24,2 ha)</span>
+            </div>
+            <p class="hint">Hacé clic en una clase para filtrar el mapa o en un hexágono para inspeccionarlo.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Resumen estadístico</h2>
+          <div class="stats-grid" id="stats-grid">
+            <div class="stat">
+              <span class="stat-label">Celdas</span>
+              <strong class="stat-val" id="stat-n">—</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Media</span>
+              <strong class="stat-val" id="stat-mean">—</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Mediana</span>
+              <strong class="stat-val" id="stat-median">—</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Mín – Máx</span>
+              <strong class="stat-val" id="stat-range">—</strong>
+            </div>
+          </div>
+          <p class="stat-sub" id="stat-sd"></p>
+          <div class="dist-bars" id="dist-bars"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Catálogo de capas -->
+    <section class="section" id="catalogo">
+      <div class="section-head">
+        <h2>Catálogo de capas y descargas</h2>
+        <p>Archivos listos para QGIS, R o Python en <code>EPSG:5348</code> con ficha técnica de origen y proceso.</p>
+      </div>
+      <div class="catalog-grid" id="catalog-list"></div>
+    </section>
+
+    <!-- Informes -->
+    <section class="section" id="informes">
+      <div class="section-head">
+        <h2>Informes y documentación</h2>
+        <p>Reportes técnicos, protocolos y guías de trabajos prácticos asociados al lote.</p>
+      </div>
+      <div id="informes-list"></div>
+    </section>
+
+    <!-- Cita y referencia -->
+    <section class="section about-section" id="acerca">
+      <div class="card about-card">
+        <h2 id="about-heading">Origen y licencia</h2>
+        <dl class="meta-dl">
+          <dt>Ubicación</dt>
+          <dd id="meta-ubicacion">—</dd>
+          <dt>Sistema de coordenadas</dt>
+          <dd id="meta-crs">EPSG:5348 — POSGAR 2007 / Argentina 6</dd>
+          <dt>Licencia</dt>
+          <dd id="meta-licencia">—</dd>
+          <dt>Última actualización</dt>
+          <dd id="meta-actualizacion">—</dd>
+          <dt>Contacto</dt>
+          <dd id="meta-contacto">—</dd>
+        </dl>
+        <div class="cite-box" id="cite-box" hidden>
+          <strong>Cita sugerida:</strong>
+          <p id="meta-cita">—</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Lote de referencia L1N · Datos publicados para uso docente y de investigación.
+        <span id="footer-repo"></span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Modal de metadatos -->
+  <div class="modal-backdrop" id="meta-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Ficha de metadatos</h3>
+        <div class="modal-actions">
+          <a id="modal-raw-link" href="#" target="_blank" rel="noopener" class="btn btn-sm">Abrir .md</a>
+          <button type="button" class="btn btn-sm btn-secondary" id="modal-close" aria-label="Cerrar">Cerrar</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modal-body">Cargando…</div>
+    </div>
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

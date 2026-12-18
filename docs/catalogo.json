@@ -1,0 +1,72 @@
+{
+  "proyecto": {
+    "titulo": "Lote de referencia L1N",
+    "subtitulo": "Profundidad efectiva del suelo y cartografía base para agricultura de precisión",
+    "institucion": "UIB (EEA INTA Balcarce - FCA UNMdP), Lab de Geomática y Teledetección de la EEA INTA Balcarce",
+    "ubicacion": "Balcarce, Buenos Aires (~37°46'S, 58°18'O)",
+    "superficie_ha": 24.2,
+    "crs": "EPSG:5348",
+    "crs_nombre": "POSGAR 2007 / Argentina 6",
+    "version": "v1.0",
+    "actualizacion": "2026-12-17",
+    "licencia_datos": "CC-BY 4.0",
+    "licencia_codigo": "MIT",
+    "repositorio": "https://github.com/labitw/L1N",
+    "contacto": "angelini.hernan@inta.gob.ar"
+  },
+  "capas": [
+    {
+      "id": "grilla_prof_efectiva",
+      "titulo": "Profundidad efectiva del suelo (grilla hexagonal 30 m)",
+      "categoria": "Suelo",
+      "fecha": "2026-12-08",
+      "version": "1.0",
+      "crs": "EPSG:5348",
+      "geometria": "MultiPolygon (326 celdas)",
+      "resumen": "Relevamiento de profundidad efectiva del suelo (campo Prof, en cm) discretizado en una grilla hexagonal regular de 30 m (~779,4 m² por celda). Valores entre 20 y 120 cm.",
+      "visible_inicio": true,
+      "archivo_web": "capas_web/l1n_grilla_hex30m.geojson",
+      "tipo_estilo": "prof_efectiva",
+      "opacidad_defecto": 0.7,
+      "descargas": [
+        {
+          "formato": "GPKG",
+          "etiqueta": "GeoPackage (.gpkg)",
+          "ruta": "descargas/L1N_GrillaHex30m.gpkg",
+          "crs": "EPSG:5348"
+        },
+        {
+          "formato": "CSV",
+          "etiqueta": "Tabla CSV (.csv)",
+          "ruta": "descargas/L1N_GrillaHex30m_5348.csv",
+          "crs": "EPSG:5348"
+        }
+      ],
+      "metadatos": "descargas/L1N_GrillaHex30m_METADATOS.md"
+    },
+    {
+      "id": "perimetro_l1n",
+      "titulo": "Perímetro del lote L1N",
+      "categoria": "Base",
+      "fecha": "2026-12-08",
+      "version": "1.0",
+      "crs": "EPSG:5348",
+      "geometria": "Polygon (1 entidad)",
+      "resumen": "Límite oficial del lote de referencia L1N con superficie registrada de 24,2 ha (campo areaHa).",
+      "visible_inicio": true,
+      "archivo_web": "capas_web/l1n_perimetro.geojson",
+      "tipo_estilo": "perimetro",
+      "opacidad_defecto": 1.0,
+      "descargas": [
+        {
+          "formato": "GPKG",
+          "etiqueta": "GeoPackage (.gpkg)",
+          "ruta": "descargas/L1N_Perimetro_5348.gpkg",
+          "crs": "EPSG:5348"
+        }
+      ],
+      "metadatos": "descargas/L1N_Perimetro_5348_METADATOS.md"
+    }
+  ],
+  "informes": []
+}
